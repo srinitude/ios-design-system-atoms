@@ -1,0 +1,48 @@
+name: Validate
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate skill package
+        run: |
+          git clone --depth 1 https://github.com/agentskills/agentskills /tmp/agentskills
+          uv run --project /tmp/agentskills/skills-ref skills-ref validate "$PWD"
+
+      - name: Validate scripts
+        run: |
+          python3 -m py_compile scripts/schema_tools.py scripts/validate-ios-atoms-yaml.py
+          python3 scripts/schema_tools.py --help
+          uv run --with-requirements requirements.txt python scripts/validate-ios-atoms-yaml.py --help
+
+      - name: Validate skills CLI discovery
+        run: npx skills add "$PWD" --list

@@ -1,0 +1,4 @@
+interface:
+  display_name: "iOS Design System Atoms"
+  short_description: "Generate deterministic iOS atom YAML"
+  default_prompt: "Use $ios-design-system-atoms with these reference images to generate a complete deterministic iOS atom YAML contract."
