@@ -1,6 +1,6 @@
 # iOS Design System Atoms
 
-[![skills.sh compatible](https://img.shields.io/badge/skills.sh-compatible-111111?style=flat-square)](https://skills.sh/s/srinitude/ios-design-system-atoms)
+[![skills.sh](https://skills.sh/b/srinitude/ios-design-system-atoms)](https://skills.sh/s/srinitude/ios-design-system-atoms)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Validate](https://github.com/srinitude/ios-design-system-atoms/actions/workflows/validate.yml/badge.svg)](https://github.com/srinitude/ios-design-system-atoms/actions/workflows/validate.yml)
 
@@ -30,17 +30,24 @@ npx skills add srinitude/ios-design-system-atoms --list
 ## Package Structure
 
 ```text
-.
-├── SKILL.md
-├── agents/
-│   └── openai.yaml
-├── references/
-│   ├── agent-skills-compliance.md
-│   └── atoms-yaml-contract.md
-├── requirements.txt
-└── scripts/
-    ├── schema_tools.py
-    └── validate-ios-atoms-yaml.py
+ios-design-system-atoms/
+|-- skills/
+|   `-- ios-design-system-atoms/
+|       |-- agents/
+|       |   `-- openai.yaml
+|       |-- references/
+|       |   |-- agent-skills-compliance.md
+|       |   `-- atoms-yaml-contract.md
+|       |-- scripts/
+|       |   |-- schema_tools.py
+|       |   `-- validate-ios-atoms-yaml.py
+|       |-- requirements.txt
+|       `-- SKILL.md
+|-- skills-lock.json
+|-- package.json
+|-- README.md
+|-- LICENSE
+`-- NOTICE
 ```
 
 ## Validation
@@ -48,27 +55,27 @@ npx skills add srinitude/ios-design-system-atoms --list
 Validate the skill package:
 
 ```bash
-skills-ref validate "$PWD"
+skills-ref validate "$PWD/skills/ios-design-system-atoms"
 ```
 
 Validate the bundled scripts:
 
 ```bash
-python3 -m py_compile scripts/schema_tools.py scripts/validate-ios-atoms-yaml.py
-python3 scripts/schema_tools.py --help
-uv run --with-requirements requirements.txt python scripts/validate-ios-atoms-yaml.py --help
+python3 -m py_compile skills/ios-design-system-atoms/scripts/schema_tools.py skills/ios-design-system-atoms/scripts/validate-ios-atoms-yaml.py
+python3 skills/ios-design-system-atoms/scripts/schema_tools.py --help
+uv run --with-requirements skills/ios-design-system-atoms/requirements.txt python skills/ios-design-system-atoms/scripts/validate-ios-atoms-yaml.py --help
 ```
 
 Validate a generated atom contract:
 
 ```bash
-python3 scripts/validate-ios-atoms-yaml.py path/to/ios-atoms.yaml
+python3 skills/ios-design-system-atoms/scripts/validate-ios-atoms-yaml.py path/to/ios-atoms.yaml
 ```
 
 When `uv` is available, the same validator can be run through the local environment:
 
 ```bash
-uv run --with-requirements requirements.txt python scripts/validate-ios-atoms-yaml.py path/to/ios-atoms.yaml
+uv run --with-requirements skills/ios-design-system-atoms/requirements.txt python skills/ios-design-system-atoms/scripts/validate-ios-atoms-yaml.py path/to/ios-atoms.yaml
 ```
 
 The same checks run in GitHub Actions for pushes and pull requests.
@@ -76,14 +83,14 @@ The same checks run in GitHub Actions for pushes and pull requests.
 ## Requirements
 
 - Python 3.9 or newer.
-- PyYAML for YAML validation, installed from `requirements.txt`, through `uv`, or through an existing Python environment.
+- PyYAML for YAML validation, installed from `skills/ios-design-system-atoms/requirements.txt`, through `uv`, or through an existing Python environment.
 - Access to `visual-design-system-extractor` or an equivalent visual design-system YAML extraction step.
 
 ## Contributing
 
 Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening an issue or pull request.
 
-Please keep changes focused on the portable skill package: update `SKILL.md` for runbook behavior, `references/` for long-form schema or compliance material, and `scripts/` for deterministic validation logic.
+Please keep changes focused on the portable skill package: update `skills/ios-design-system-atoms/SKILL.md` for runbook behavior, `skills/ios-design-system-atoms/references/` for long-form schema or compliance material, and `skills/ios-design-system-atoms/scripts/` for deterministic validation logic.
 
 ## Security
 

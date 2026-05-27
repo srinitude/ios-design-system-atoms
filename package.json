@@ -1,0 +1,27 @@
+{
+  "name": "@srinitude/ios-design-system-atoms",
+  "version": "0.1.0",
+  "description": "Use when reference images, screenshots, moodboards, or visual design-system YAML should become a complete deterministic YAML inventory of iOS design-system atoms. Handles iOS atomi",
+  "license": "Apache-2.0",
+  "author": "Kiren Srinivasan <kiren@fantasymetals.com>",
+  "homepage": "https://github.com/srinitude/ios-design-system-atoms#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/srinitude/ios-design-system-atoms.git"
+  },
+  "bugs": {
+    "url": "https://github.com/srinitude/ios-design-system-atoms/issues"
+  },
+  "keywords": [
+    "agent-skill",
+    "skills.sh",
+    "ios-design-system-atoms"
+  ],
+  "files": [
+    "skills/",
+    "skills-lock.json",
+    "LICENSE",
+    "NOTICE",
+    "README.md"
+  ]
+}

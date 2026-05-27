@@ -36,13 +36,13 @@ jobs:
       - name: Validate skill package
         run: |
           git clone --depth 1 https://github.com/agentskills/agentskills /tmp/agentskills
-          uv run --project /tmp/agentskills/skills-ref skills-ref validate "$PWD"
+          uv run --project /tmp/agentskills/skills-ref skills-ref validate "$PWD/skills/ios-design-system-atoms"
 
       - name: Validate scripts
         run: |
-          python3 -m py_compile scripts/schema_tools.py scripts/validate-ios-atoms-yaml.py
-          python3 scripts/schema_tools.py --help
-          uv run --with-requirements requirements.txt python scripts/validate-ios-atoms-yaml.py --help
+          python3 -m py_compile skills/ios-design-system-atoms/scripts/schema_tools.py skills/ios-design-system-atoms/scripts/validate-ios-atoms-yaml.py
+          python3 skills/ios-design-system-atoms/scripts/schema_tools.py --help
+          uv run --with-requirements skills/ios-design-system-atoms/requirements.txt python skills/ios-design-system-atoms/scripts/validate-ios-atoms-yaml.py --help
 
       - name: Validate skills CLI discovery
         run: npx skills add "$PWD" --list

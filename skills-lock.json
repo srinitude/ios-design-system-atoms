@@ -1,0 +1,14 @@
+{
+  "skills": [
+    {
+      "name": "ios-design-system-atoms",
+      "version": "0.1.0",
+      "path": "skills/ios-design-system-atoms",
+      "description": "Use when reference images, screenshots, moodboards, or visual design-system YAML should become a complete deterministic YAML inventory of iOS design-system atoms. Handles iOS atomic tokens, primitive visual atoms, static values, dynamic adaptations, accessibility variants, SwiftUI/UIKit handoff fields, and strict no-null/no-empty/no-unknown validation.",
+      "tags": [
+        "agent-skill",
+        "skills.sh"
+      ]
+    }
+  ]
+}
